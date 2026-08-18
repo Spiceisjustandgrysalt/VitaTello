@@ -16,6 +16,10 @@ set(VITA_VERSION  "00.01")
 
 set(CFLAGS "-Wl,-q -Wall -O3")
 
+# Point the build at something other than a real Tello, e.g. tools/fake_tello.py
+set(TELLO_IP "192.168.10.1" CACHE STRING "address commands are sent to")
+set(TELLO_PORT "8889" CACHE STRING "UDP port commands are sent to")
+
 include_directories(
     third_party/libdebugnet/include/
 )
@@ -25,6 +29,10 @@ add_executable(${PROJECT_NAME}.elf
     third_party/libdebugnet/source/debugnet.c
 )
 target_compile_options(${PROJECT_NAME}.elf PRIVATE ${CFLAGS})
+target_compile_definitions(${PROJECT_NAME}.elf PRIVATE
+    ip_server="${TELLO_IP}"
+    port_server=${TELLO_PORT}
+)
 
 target_link_libraries(${PROJECT_NAME}.elf
         c
