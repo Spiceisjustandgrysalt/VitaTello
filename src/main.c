@@ -3,17 +3,14 @@
 #include <psp2/kernel/threadmgr.h>
 #include <psp2/ctrl.h>
 
-//#define PC
-#define TELLO
-
-#ifdef TELLO
+/* Where to send commands. Defaults to a real Tello's access point; override
+   for a PC or Vita3K running tools/fake_tello.py with
+   cmake -DTELLO_IP=127.0.0.1 -DTELLO_PORT=8889 */
+#ifndef ip_server
 #define ip_server "192.168.10.1"
-#define port_server 8889
 #endif
-
-#ifdef PC
-#define ip_server "192.168.1.9"
-#define port_server 18194
+#ifndef port_server
+#define port_server 8889
 #endif
 
 #define stickDeadzone 10
